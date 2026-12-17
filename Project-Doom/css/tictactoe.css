@@ -12,6 +12,13 @@ body {
 
 /* main  */
 
+.stones{
+    padding: 15px;
+    gap:5px;
+
+    border-radius:15px;
+}
+
 
 .stone-section{
     text-align:center;

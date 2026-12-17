@@ -7,6 +7,7 @@ const followUpButton = document.getElementById("follow-up");
 const resultSection = document.getElementById("result");
 const resultTitle = document.getElementById("result-title");
 const resultMessage = document.getElementById("result-message");
+const claimStonesButton = document.getElementById("claim-stones");
 
 
 const playerImage = "../images/tic%20tac%20toe/tic%20tac%20toe%20iron%20man.png";
@@ -51,6 +52,7 @@ function unlockStones(){
         document.getElementById(id).classList.add("unlocked");
     });
     followUpButton.disabled = false;
+    claimStonesButton.style.display = "inline-block";
     statusText.textContent = "ALL SIX STONES UNCLOCKED!";
 }
 
@@ -95,13 +97,13 @@ function handleCellClick(event){
     board[index] = "X";
     showImage(index, playerImage, "Player");
 
-  if (checkWinner(x)){
+  if (checkWinner("X")){
     endGame("win");
     return;
   }
 
   if (checkDraw()){
-    endGame("win");
+    endGame("draw");
     return;
   }
 
@@ -176,6 +178,10 @@ function endGame(result){
     }
 
     updateProgress();
+
+    if (streak < winningTarget) {
+        setTimeout(restartGame, 1500);
+    }
 }
 
 function restartGame(){
@@ -196,7 +202,7 @@ function restartGame(){
 
 
 cells.forEach (function(cell){
-   cell.addEventListner("click", handleCellClick);
+   cell.addEventListener("click", handleCellClick);
 });
 
 restartButton.addEventListener("click", restartGame);
@@ -213,6 +219,7 @@ followUpButton.addEventListener("click", function(){
 
 
 followUpButton.disabled = true;
+claimStonesButton.style.display = "none";
 resultSection.style.display = "none";
 
 updateProgress();
@@ -225,3 +232,9 @@ if (streak >= winningTarget){
 } else{
     statusText.textContent = "YOUR TURN";
 }
+
+followUpButton.addEventListener("click", function(){
+    if (streak >= winningTarget) {
+        window.location.href = "gauntlate.html";
+    }
+});
