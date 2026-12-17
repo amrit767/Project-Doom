@@ -1,3 +1,128 @@
-body{
-    background-color:rgb(43, 40, 40);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    background-color: rgb(43, 40, 40);
+    color: white;
+    min-height: 100vh;
+}
+
+/* main  */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 0px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px
+}
+
+.header h1 {
+    font-size: 40px;
+    letter-spacing: 3px;
+    color: rgb(65, 216, 73);
+}
+
+.header p {
+    margin-top: 10px;
+    font-size: 15px;
+    color: grey;
+}
+
+/* player  */
+
+.players{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin-bottom:30px;
+}
+
+.player{
+    text-align:center;
+    width:180px;
+}
+
+.player img {
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    image-rendering:pixelated;
+    margin-bottom:10px;
+}
+
+.player h2{
+    font-size:20px;
+    color:rgb(65, 216, 73);
+}
+
+.player p{
+    color:grey;
+    margin-top:5px;
+}
+
+.vs{
+    font-size:30px;
+    font-weight:bold;
+    color:grey;
+}
+
+
+/* instuct  */
+
+.instructions{
+    text-align:center;
+    color:rgb(204, 202, 202);
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+/* bars, streak, game (status)  */
+
+.progress-section{
+    max-width:500px;
+    margin: 0px auto 30px;
+    text-align:center;
+}
+
+.progress-section h3{
+    margin-bottom:px;
+    color:rgb(65, 216, 73);
+}
+
+.progress-bar{
+    width:100%;
+    height:12px;
+
+    background-color:#292929;
+
+    border:1px solid;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#progress-fill{
+    width:0%;
+    height:100%;
+    background-color:rgb(65, 216, 73);
+    transition: width 1s ease;
+}
+
+#status{
+    text-align:center;
+    margin-bottom: 20px;
+    color:whitesmoke;
+}
+
+
+
+/* game thingy  */
+
