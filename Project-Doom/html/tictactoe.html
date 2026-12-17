@@ -7,7 +7,76 @@
     <link rel="stylesheet" href="../css/tictactoe.css">
 </head>
 <body>
+
+    <h1>DEFEAT DOOM</h1>
+
+    <P>THE FATE OF MULTIVERSE IS IN YOUR HANDS</P>
+
+    <!-- game telling section  -->
+
+    <section class="player">
+        <div class="player">
+            <img src="" alt="player image">
+            <h1>YOU</h1>
+            <p>PLAYER X</p>
+        </div>
+
+        <div class="vs">
+            <h2></h2>
+        </div>
+
+        <div class="player">
+            <img src="" alt="Dr. Doom">
+            <h2>DOCTOR DOOM</h2>
+            <p>PLAYER O</p>
+        </div>
+    </section>
+
+    <section class="instructions">
+        <h2>THE CHALLANGE</h2>
+        <p>Defeat DR. DOOM in 6 consecutive matches. <br> Prove you're worthy of 6 infinity stones. </p>
+    </section>
+
+    <section class="progress">
+        <h2>CONSECUTIVE VICTORIES</h2>
+        <p id="streak">0/5</p>
+        <div class="progress-bar">
+            <div id="progressfill"></div>
+        </div>
+    </section>
+
+    <!-- game  -->
+
+    <section class="game">
+        <h2 id="status">YOUR TURN</h2>
+
+        <div class="board">
+
+            <!-- 1st  -->
+
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+
+            <!-- 2  -->
+
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+
+            <!-- 3  -->
+
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+        </div>
+
+        <button id="restart">RESTART MATCH</button>
+    </section>
+
+    
     
     <script src="../js/tictactoe.js"></script>
 </body>
 </html>
+
