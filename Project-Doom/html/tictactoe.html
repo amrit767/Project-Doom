@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="../css/tictactoe.css">
 </head>
+
 <body>
 
     <h1>DEFEAT DOOM</h1>
@@ -74,9 +76,82 @@
         <button id="restart">RESTART MATCH</button>
     </section>
 
-    
-    
+    <!-- result  -->
+
+    <section id="result" class="result">
+        <h2 id="result-title"></h2>
+        <p id="result-message"></p>
+
+        <button id="next-match">PLAY AGAIN</button>
+        <a href="gauntlate.html" id="claim-stones">CLAIM THE SIX STONES</a>
+    </section>
+
+    <!-- stones  -->
+
+    <section class="stone-section">
+        <h2> THE INFAMOUS PAPER WEIGHTS WITH IMMENSE POWERS </h2>
+        <p>Six Stones, One Destiny</p>
+
+        <div class="stones">
+
+            <!-- 1 -->
+
+            <div class="stones" id="power-stone">
+                <img src="" alt="power stone">
+                <p>POWER</p>
+            </div>
+
+            <!-- 2 -->
+
+            <div class="stones" id="space-stone">
+                <img src="" alt="space stone">
+                <p>SPACE</p>
+            </div>
+
+            <!-- 3 -->
+
+            <div class="stones" id="reality-stone">
+                <img src="" alt="reality stone">
+                <p>REALITY</p>
+            </div>
+
+            <!-- 4 -->
+
+            <div class="stones" id="soul-stone">
+                <img src="" alt="soul-stone">
+                <p>SOUL</p>
+            </div>
+
+            <!-- 5 -->
+
+            <div class="stones" id="time-stone">
+                <img src="" alt="time stone">
+                <p>TIME</p>
+            </div>
+
+            <!-- 6 -->
+
+            <div class="stones" id="mind-stone">
+                <img src="" alt="mind stone">
+                <p>MIND</p>
+            </div>
+
+        </div>
+
+        <!-- follow up  -->
+
+        <div class="follow-up">
+            <button id="follow-up" oneclick="window.location.href='gauntlate.html'" disabled>
+                FOLLOW UP
+            </button>
+        </div>
+
+
+    </section>
+
+    <p>YOU ARE OUR HERO</p>
+
     <script src="../js/tictactoe.js"></script>
 </body>
-</html>
 
+</html>
