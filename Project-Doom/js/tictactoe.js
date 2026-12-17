@@ -90,5 +90,101 @@ funciton showImage(index, imagePath, altText){
 function handleCellClick(event){
     const index = Number(event.currentTarget.dataset.index);
 
-    
+    if (!gameActive || !playerTurn || board[index] !== "");
+
+    board[index] = "X";
+    showImage(index, playerImage, "Player");
+
+    if (checkWinner("X")) {
+        endGame("win");
+        return;
+    }
+
+    if (checkDraw()){
+        endGame("win");
+        return;
+    }
+
+    if (checkDraw()){
+        endGame("draw");
+        return;
+    }
+
+    if (checkDraw()){
+        endGame("win");
+        return;
+    }
+
+    playerTurn = false;
+    statusText.textContent = "DOOM's TURN...";
+
+    setTimeout(doomMove, 600);
 }
+
+function doomMove(){
+    if (!gameActive) return;
+
+    let available = [];
+
+    board.forEach(function(cell, index){
+        if (cell === "") available.push(index);
+    });
+
+    const index = available[Math.floor(Math.random() * available.lenght)];
+
+    board[index] = "0";
+    showImage(index. doomImage, "DOCTOR DOOM");
+
+    if (checkWinner("0")){
+        endGame("loss");
+        return;
+    }
+
+    if (checkDraw()) {
+        endgame("draw");
+        return;
+    }
+
+    playerTurn = true;
+    statusText.textContent = "YOUR TURN ";
+}
+
+
+
+function endGame(result){
+    gameActive = false;
+    playerTurn = false;
+    resultSection.style.display = "block";
+
+    if (result === "win"){
+        streak++;
+
+        resultTitle.textContent = "VICTORY";
+        resultMessage.textContent = "YOU ARE WORTHY";
+
+        if (streak >= winningTarget) {
+            streak = winningTarget;
+            unlockStones();
+
+            resultTitle.textContent = "ALL SIX INFINITY STONES ARE YOURS!";
+            resultMessage.textContent = "You won six consecutive matches";
+
+        }
+    }
+
+    else if (result === "loss"){
+        streak = 0;
+        resultTitle.textContent = "DOOM WINS";
+        resultMessage.textContent = "your streak has been reset.";
+
+    }
+
+    else {
+        resultTitle.textContent = "DRAW";
+        resultMessage.textContent = "Your streak remains unchanged.";
+
+    }
+
+    updateProgress();
+}
+
