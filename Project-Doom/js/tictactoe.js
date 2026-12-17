@@ -1,5 +1,5 @@
-const cell = document.querySelectorAll(".cell");
-const statusTest = document.getElementById("status");
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
 const streakText = document.getElementById("streak");
 const progressFill = document.getElementById("progress-fill");
 const restartButton = document.getElementById("restart");
@@ -13,7 +13,7 @@ const playerImage = "../images/tic%20tac%20toe/tic%20tac%20toe%20iron%20man.png"
 const doomImage = "../images/tic%20tac%20toe/tic%20tac%20toe%20doom.png";
 
 const winningTarget = 6;
-const winningConditons = [
+const winningConditions = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
     [0, 3, 6], [1, 4, 7], [2, 5, 8],
     [0, 4, 8], [2, 4, 6]
@@ -46,9 +46,9 @@ function updateProgress(){
 
 
 
-function unlockStone(){
+function unlockStones(){
     stoneIDs.forEach(function(id){
-        document.getElementById(id).classList.add("unloacked");
+        document.getElementById(id).classList.add("unlocked");
     });
     followUpButton.disabled = false;
     statusText.textContent = "ALL SIX STONES UNCLOCKED!";
@@ -90,30 +90,20 @@ function showImage(index, imagePath, altText){
 function handleCellClick(event){
     const index = Number(event.currentTarget.dataset.index);
 
-    if (!gameActive || !playerTurn || board[index] !== "");
+    if (!gameActive || !playerTurn || board[index] !== "") return;
 
     board[index] = "X";
     showImage(index, playerImage, "Player");
 
-    if (checkWinner("X")) {
-        endGame("win");
-        return;
-    }
+  if (checkWinner(x)){
+    endGame("win");
+    return;
+  }
 
-    if (checkDraw()){
-        endGame("win");
-        return;
-    }
-
-    if (checkDraw()){
-        endGame("draw");
-        return;
-    }
-
-    if (checkDraw()){
-        endGame("win");
-        return;
-    }
+  if (checkDraw()){
+    endGame("win");
+    return;
+  }
 
     playerTurn = false;
     statusText.textContent = "DOOM's TURN...";
@@ -130,10 +120,10 @@ function doomMove(){
         if (cell === "") available.push(index);
     });
 
-    const index = available[Math.floor(Math.random() * available.lenght)];
+    const index = available[Math.floor(Math.random() * available.length)];
 
     board[index] = "0";
-    showImage(index. doomImage, "DOCTOR DOOM");
+    showImage(index, doomImage, "DOCTOR DOOM");
 
     if (checkWinner("0")){
         endGame("loss");
@@ -141,7 +131,7 @@ function doomMove(){
     }
 
     if (checkDraw()) {
-        endgame("draw");
+        endGame("draw");
         return;
     }
 
@@ -191,7 +181,7 @@ function endGame(result){
 function restartGame(){
     if (streak >= winningTarget) return;
 
-    board = ["", "", "", "", "", "", "", "", "",];
+    board = ["", "", "", "", "", "", "", "", ""];
     gameActive = true;
     playerTurn = true;
 
@@ -206,7 +196,7 @@ function restartGame(){
 
 
 cells.forEach (function(cell){
-    cell.addEventListner("click", handleCellClick);
+   cell.addEventListner("click", handleCellClick);
 });
 
 restartButton.addEventListener("click", restartGame);

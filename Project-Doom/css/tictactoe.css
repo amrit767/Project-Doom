@@ -12,6 +12,11 @@ body {
 
 /* main  */
 
+
+.stone-section{
+    text-align:center;
+}
+
 .container {
     width: 90%;
     max-width: 1100px;
@@ -108,7 +113,7 @@ body {
 }
 
 .progress-section h3 {
-    margin-bottom: px;
+    margin-bottom: 10px;
     color: rgb(65, 216, 73);
 }
 
@@ -168,7 +173,7 @@ body {
     box-shadow: rgb(65, 216, 73);
 }
 
-.cell:disables {
+.cell:disabled {
     cursor: not-allowed;
 }
 
@@ -224,7 +229,7 @@ body {
 
 #result h2 {
     color: rgb(65, 216, 73);
-    margin-bottom: 115px;
+    margin-bottom: 15px;
 }
 
 #result p {
@@ -405,4 +410,12 @@ color:whitesmoke;
 
 .kk{
     font-size:500px;
+}
+
+
+.cell img {
+    width:80%;
+    height:80%;
+    object-fit:contain;
+    pointer-events:none;
 }
