@@ -141,12 +141,12 @@ body {
 
     text-align: center;
 
-    color: white;
+    color: black;
 
     font-size: clamp(20px, 3vw, 40px);
     font-weight: bold;
     letter-spacing: 2px;
-    line-height: 1.5px;
+    line-height: 1.5;
 
     text-shadow: 2px 2px 8px black;
 }
@@ -155,7 +155,7 @@ body {
     animation: glitch-effect 0.8s steps (2, end) forward;
 }
 
-@keyframes glitvh-effect {
+@keyframes glitch-effect {
 
     0% {
         transform: translate(0);
@@ -187,7 +187,7 @@ body {
     }
 
     75% {
-        transform: translate(-3, 0);
+        transform: translate(-3px, 0);
         filter: contrast(3);
 
     }
@@ -208,11 +208,13 @@ body {
 
     #final-text{
         width:85vw;
+        color:black;
+        text-shadow:2px 2px 8px
     }
 
     #final-text{
         width:90%;
-        font:21px;
+        font-size:21px;
         letter-spacing:1px;
     }
 }
