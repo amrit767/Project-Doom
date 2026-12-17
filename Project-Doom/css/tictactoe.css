@@ -38,91 +38,204 @@ body {
 
 /* player  */
 
-.players{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:40px;
-    margin-bottom:30px;
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
 }
 
-.player{
-    text-align:center;
-    width:180px;
+.player {
+    text-align: center;
+    width: 180px;
 }
 
 .player img {
-    width:100px;
-    height:100px;
-    object-fit:contain;
-    image-rendering:pixelated;
-    margin-bottom:10px;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    margin-bottom: 10px;
 }
 
-.player h2{
-    font-size:20px;
-    color:rgb(65, 216, 73);
+.player h2 {
+    font-size: 20px;
+    color: rgb(65, 216, 73);
 }
 
-.player p{
-    color:grey;
-    margin-top:5px;
+.player p {
+    color: grey;
+    margin-top: 5px;
 }
 
-.vs{
-    font-size:30px;
-    font-weight:bold;
-    color:grey;
+.vs {
+    font-size: 30px;
+    font-weight: bold;
+    color: grey;
 }
 
 
 /* instuct  */
 
-.instructions{
-    text-align:center;
-    color:rgb(204, 202, 202);
-    margin-bottom:30px;
-    line-height:1.6;
+.instructions {
+    text-align: center;
+    color: rgb(204, 202, 202);
+    margin-bottom: 30px;
+    line-height: 1.6;
 }
 
 /* bars, streak, game (status)  */
 
-.progress-section{
-    max-width:500px;
+.progress-section {
+    max-width: 500px;
     margin: 0px auto 30px;
-    text-align:center;
+    text-align: center;
 }
 
-.progress-section h3{
-    margin-bottom:px;
-    color:rgb(65, 216, 73);
+.progress-section h3 {
+    margin-bottom: px;
+    color: rgb(65, 216, 73);
 }
 
-.progress-bar{
-    width:100%;
-    height:12px;
+.progress-bar {
+    width: 100%;
+    height: 12px;
 
-    background-color:#292929;
+    background-color: #292929;
 
-    border:1px solid;
-    border-radius:20px;
-    overflow:hidden;
+    border: 1px solid;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-#progress-fill{
-    width:0%;
-    height:100%;
-    background-color:rgb(65, 216, 73);
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: rgb(65, 216, 73);
     transition: width 1s ease;
 }
 
-#status{
-    text-align:center;
+#status {
+    text-align: center;
     margin-bottom: 20px;
-    color:whitesmoke;
+    color: whitesmoke;
 }
 
 
 
 /* game thingy  */
 
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 8px;
+
+    justify-content: center;
+    margin: 0px auto 30px;
+}
+
+.cell {
+    background-color: #171717;
+
+    border: 2px solid #444444;
+    border-radius: 8px;
+    color: whitesmoke;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s ease-in-out;
+}
+
+.cell:hover {
+    background-color: #292929;
+    border-color: rgb(65, 216, 73);
+    box-shadow: rgb(65, 216, 73);
+}
+
+.cell:disables {
+    cursor: not-allowed;
+}
+
+/* button part  */
+
+#restart,
+#next-match,
+#claim-stones,
+#follow-up {
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: rgb(65, 216, 73);
+    color: black;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+#restart:hover,
+#next-match:hover,
+#claim-stones:hover,
+#follow-up:hover{
+    background-color:#444444;
+    transform: translateY(-2px);
+}
+
+#follow-up:disabled{
+    background-color:#444444;
+    color:black;
+    cursor:not-allowed;
+    transform:none
+}
+
+#restart{
+    display: block;
+    margin:0px auto 30px;
+}
+
+/* result  */
+
+#result{
+    text-align:center;
+    margin:25px auto;
+    padding:20px;
+}
+
+#result h2{
+    color:rgb(65, 216, 73);
+    margin-bottom:115px;
+}
+
+#result p {
+    color:grey;
+    margin-bottom:15px;
+    min-height:1.5;
+}
+
+/* stones  */
+
+.stones-section{
+    text-align:center;
+    margin-top:45px;
+}
+
+.stones-section h2{
+    color:rgb(65, 216, 73);
+    margin:bottom:25px;
+}
+
+.stones{
+    display:flex;
+    justify-content:center;
+    align-items:Center;
+flex-wrap:wrap;
+
+gap:25px;
+}
