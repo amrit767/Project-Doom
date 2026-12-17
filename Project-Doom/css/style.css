@@ -181,3 +181,19 @@ body {
     margin-top: 10px;
     color: rgb(160, 157, 157);
 }
+
+
+
+
+
+
+
+/* tic tac toe js css  */
+
+.cell img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    image-rendering:optimizeQuality;
+    pointer-events : none;
+}

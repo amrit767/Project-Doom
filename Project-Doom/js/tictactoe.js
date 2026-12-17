@@ -9,8 +9,8 @@ const resultTitle = document.getElementById("result-title");
 const resultMessage = document.getElementById("result-message");
 
 
-const playerImage = "";
-const doomImage = "";
+const playerImage = "../images/tic%20tac%20toe/tic%20tac%20toe%20iron%20man.png";
+const doomImage = "../images/tic%20tac%20toe/tic%20tac%20toe%20doom.png";
 
 const winningTarget = 6;
 const winningConditons = [
@@ -74,7 +74,7 @@ function checkDraw(){
 
 
 
-funciton showImage(index, imagePath, altText){
+function showImage(index, imagePath, altText){
     const image = document.createElement("img");
     image.src = imagePath;
     image.alt = altText;
@@ -188,3 +188,50 @@ function endGame(result){
     updateProgress();
 }
 
+function restartGame(){
+    if (streak >= winningTarget) return;
+
+    board = ["", "", "", "", "", "", "", "", "",];
+    gameActive = true;
+    playerTurn = true;
+
+    cells.forEach(function(cell){
+        cell.innerHTML = "";
+        cell.disabled = false;
+    });
+
+    resultSection.style.display = "none";
+    statusText.textContent = "YOUR TURN";
+}
+
+
+cells.forEach (function(cell){
+    cell.addEventListner("click", handleCellClick);
+});
+
+restartButton.addEventListener("click", restartGame);
+const nextMatchButton = document.getElementById("next-match");
+
+if (nextMatchButton){
+    nextMatchButton.addEventListener("click", restartGame);
+}
+followUpButton.addEventListener("click", function(){
+    if (streak >= winningTarget){
+        window.location.href = "gauntlate.html";
+    }
+});
+
+
+followUpButton.disabled = true;
+resultSection.style.display = "none";
+
+updateProgress();
+
+if (streak >= winningTarget){
+    streak = winningTarget;
+    updateProgress();
+    unlockStones();
+    gameActive = false;
+} else{
+    statusText.textContent = "YOUR TURN";
+}
