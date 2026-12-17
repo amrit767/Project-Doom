@@ -51,6 +51,20 @@ body {
     width: 180px;
 }
 
+#twtw{
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+
+    border:1px solid grey;
+    border-radius:15px;
+
+    padding:10px;
+    gap:10px;
+
+    width:100%;
+}
+
 .player img {
     width: 100px;
     height: 100px;
@@ -302,3 +316,93 @@ footer {
     }
 }
 
+
+
+
+
+/* changes done  */
+
+.edit{
+    border:1px solid white;
+    border-radius:15px;
+    
+    padding:10px;
+    gap:2px;
+
+    display:flex;
+    justify-content:space-evenly;
+    align-items: center;
+}
+
+#pp, #ppt{
+    border:1px solid rgb(65, 216, 73);
+    border-radius:15px;
+
+    padding:15px;
+    gap:3px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:auto;
+    width:auto;
+}
+              /* navbar  */
+.navbar{
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+
+    padding:15px;
+    margin:3px;
+
+    color:rgb(226, 224, 224);
+}
+
+.iii{
+    height:50px;
+
+    border:1px solid rgb(43, 40, 40);
+    border-radius:15px;
+}
+
+.list-one a{
+    text-decoration:none;
+transition: 0.2s ease-in-out;
+color:whitesmoke;
+}
+
+.list-one a:hover{
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+    text-shadow: 0 0 8px white;
+}
+
+.list-one a:visited{
+    color:rgb(226, 224, 224);
+}
+
+.list-one a:focus{
+    outline:1px solid white;
+    outline-offset:4px;
+}
+
+.navbar-elements{
+    display:flex;
+    align-items:center;
+}
+
+.navbar-list{
+    display:flex;
+    justify-content: space-evenly;
+    align-items:center;
+
+    list-style:none;
+    gap:5px;
+}
+
+.kk{
+    font-size:500px;
+}
